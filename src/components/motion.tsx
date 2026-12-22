@@ -76,6 +76,8 @@ export function SplitChars({ as: Tag = 'h2', text, className = '', delay = 0, st
 export function BlurText({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) {
   const [ref, inView] = useInView<HTMLParagraphElement>({ threshold: 0.1 })
   const words = text.split(/\s+/)
+  // long paragraphs rise in as one block: hundreds of separately animated words make scrolling stutter
+  if (words.length > 40) return <p ref={ref} className={`bt ${inView ? 'on' : ''} ${className}`} style={{ '--d': `${delay}ms` } as Vars}>{text}</p>
   const step = Math.max(4, Math.min(14, 900 / words.length))
   return (
     <p ref={ref} className={`${inView ? 'on' : ''} ${className}`} aria-label={text}>

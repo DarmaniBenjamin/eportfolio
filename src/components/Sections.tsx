@@ -138,7 +138,7 @@ function Artifact({ a, index }: { a: ArtifactData; index: number }) {
               ? <PdfThumb src={asset(src)} page={page} alt={alt} />
               : <img src={asset(src)} alt={alt} loading="lazy" className="thumb h-full w-full object-cover object-top" />}
             {src.endsWith('.pdf') && (
-              <span className="pointer-events-none absolute inset-x-3 bottom-3 rounded-full bg-bg/85 py-1.5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink opacity-0 backdrop-blur transition-opacity duration-300 group-hover/t:opacity-100 max-md:opacity-100">View ↗</span>
+              <span className="pointer-events-none absolute inset-x-3 bottom-3 rounded-full bg-bg/85 py-1.5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink opacity-0 transition-opacity duration-300 group-hover/t:opacity-100 max-md:opacity-100">View ↗</span>
             )}
           </div>
         ))}

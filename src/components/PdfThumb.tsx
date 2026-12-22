@@ -9,7 +9,22 @@ export const loadPdfjs = () => (pdfjsPromise ??= import('pdfjs-dist').then((pdfj
   return pdfjs
 }))
 
-/** Draws one page of a PDF as a preview image, only once it is close to the screen. */
+// Previews are drawn one at a time while the browser is idle, so they are ready
+// before you scroll to them instead of being drawn mid-scroll
+const queue: (() => Promise<unknown>)[] = []
+let busy = false
+const idle = () => new Promise<void>((r) => 'requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 150))
+export function whenIdle(job: () => Promise<unknown>) {
+  queue.push(job)
+  if (busy) return
+  busy = true
+  void (async () => {
+    while (queue.length) { await idle(); await queue.shift()!().catch(() => {}) }
+    busy = false
+  })()
+}
+
+/** Draws one page of a PDF as a small preview image. */
 type Props = { src: string; page?: number; alt: string; className?: string }
 
 export default function PdfThumb({ src, page = 1, alt, className = '' }: Props) {
@@ -24,21 +39,19 @@ export default function PdfThumb({ src, page = 1, alt, className = '' }: Props) 
     const draw = async () => {
       const pdfjs = await loadPdfjs()
       doc = await pdfjs.getDocument(src).promise
+      if (cancelled) return
       const p = await doc.getPage(Math.min(page, doc.numPages))
       if (cancelled) return
       const base = p.getViewport({ scale: 1 })
-      const scale = (560 / base.width) * Math.min(window.devicePixelRatio || 1, 2)
+      const scale = (300 / base.width) * Math.min(window.devicePixelRatio || 1, 1.75)
       const vp = p.getViewport({ scale })
       el.width = vp.width
       el.height = vp.height
       await p.render({ canvasContext: el.getContext('2d')!, viewport: vp }).promise
       if (!cancelled) setReady(true)
     }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { io.disconnect(); draw().catch(() => {}) }
-    }, { rootMargin: '600px 0px' })
-    io.observe(el)
-    return () => { cancelled = true; io.disconnect(); doc?.destroy() }
+    whenIdle(() => cancelled ? Promise.resolve() : draw())
+    return () => { cancelled = true; doc?.destroy() }
   }, [src, page])
 
   return (
