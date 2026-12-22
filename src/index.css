@@ -17,7 +17,7 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 76px; color-scheme: dark; }
+  html { scroll-padding-top: 76px; color-scheme: dark; overflow-x: clip; }
   body {
     @apply bg-bg text-ink font-sans antialiased;
     font-size: 16.5px; line-height: 1.7; overflow-x: clip;
@@ -126,6 +126,11 @@ details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: "+"; font-family: var(--font-mono); margin-right: 10px; transition: transform .3s; display: inline-block; color: #f0abfc; }
 details[open] > summary::before { transform: rotate(45deg); }
+
+/* on phones, cards rise into place instead of sliding in from the sides */
+@media (max-width: 767px) {
+  .rv.left, .rv.right { transform: translateY(40px); }
+}
 
 /* gentler, but never frozen, when the device asks for less motion */
 @media (prefers-reduced-motion: reduce) {
