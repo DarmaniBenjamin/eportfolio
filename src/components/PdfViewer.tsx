@@ -76,7 +76,7 @@ export default function PdfViewer() {
 
   if (!doc) return null
   return (
-    <div role="dialog" aria-modal="true" aria-label={doc.title}
+    <div role="dialog" aria-modal="true" aria-label={doc.title} data-lenis-prevent
       className={`fixed inset-0 z-[95] flex flex-col bg-bg/80 backdrop-blur-xl transition-opacity duration-300 ${shown ? 'opacity-100' : 'opacity-0'}`}
       onClick={(e) => { if (e.target === e.currentTarget) close() }}>
       <div className={`flex items-center gap-3 border-b border-white/10 px-[max(4vw,14px)] py-3 transition-transform duration-500 ${shown ? 'translate-y-0' : '-translate-y-full'}`}>

@@ -172,15 +172,15 @@ export function Cursor() {
       ry += (y - ry) * 0.18
       if (dot.current) dot.current.style.transform = `translate(${x}px, ${y}px)`
       if (ring.current) ring.current.style.transform = `translate(${rx}px, ${ry}px) scale(${big ? 1.9 : 1})`
-      raf = requestAnimationFrame(loop)
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(loop) : 0
     }
     const move = (e: PointerEvent) => {
       x = e.clientX
       y = e.clientY
       big = !!(e.target as Element).closest?.('a, button, summary, .glow')
+      if (!raf) raf = requestAnimationFrame(loop)
     }
     addEventListener('pointermove', move, { passive: true })
-    raf = requestAnimationFrame(loop)
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); document.body.classList.remove('has-cursor') }
   }, [])
   return (

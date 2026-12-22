@@ -7,7 +7,7 @@ import { BlurText, CountUp, Decode, Reveal, Scrub, SplitChars, tilt, untilt, use
 
 const band = 'px-[max(5vw,16px)] py-[clamp(64px,9vw,140px)]'
 const wrap = 'mx-auto max-w-[1240px]'
-const card = 'glow rounded-3xl border border-white/[0.06] bg-panel/70 backdrop-blur-sm'
+const card = 'glow rounded-3xl border border-white/[0.06] bg-panel/90'
 
 function SectionHead({ n, label, title }: { n: string; label: string; title: string }) {
   return (
@@ -197,6 +197,7 @@ function Journey() {
   const outer = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [p, setP] = useState(0)
+  const steps = timeline.length * 4
   useScroll(() => {
     const o = outer.current, t = track.current
     if (!o || !t) return
@@ -204,7 +205,7 @@ function Journey() {
     const total = o.offsetHeight - innerHeight
     const q = Math.min(1, Math.max(0, -r.top / Math.max(1, total)))
     t.style.transform = `translate3d(${-q * (t.scrollWidth - innerWidth)}px,0,0)`
-    setP(q)
+    setP(Math.round(q * steps) / steps)
   })
   const stops = [...timeline]
   return (

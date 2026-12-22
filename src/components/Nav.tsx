@@ -17,7 +17,7 @@ export default function Nav() {
   }, [])
 
   return (
-    <nav className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-white/[0.06] bg-bg/70 backdrop-blur-xl' : 'border-transparent bg-transparent'}`}>
+    <nav className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-white/[0.06] bg-bg/80 backdrop-blur-md' : 'border-transparent bg-transparent'}`}>
       <div className="mx-auto flex max-w-[1240px] items-center gap-2 px-[max(5vw,16px)] py-2">
         <a href="#top" className="mr-auto whitespace-nowrap py-2 font-sans text-[17px] font-bold no-underline">
           <span className="font-mono text-pink">&gt;_</span> Darmani Benjamin
