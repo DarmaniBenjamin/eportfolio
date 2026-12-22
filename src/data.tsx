@@ -39,7 +39,7 @@ export const artifacts: Artifact[] = [
     id: 'a1', tag: 'Module 1 · Assignment 1 (mandatory)', title: 'SMART Goal Plan: Earning my CCNA',
     images: [['files/Assignment 1 SMART Goal Plan.pdf', 'First page of the SMART Goal Plan document']],
     description: 'A plan to pass the Cisco CCNA 200-301 exam by 28 February 2027. It sets out a SMART goal of at least 10 hours of study a week, labs for every exam domain and 85% on three practice exams, followed by a four-month action plan with monthly checkpoints and strategies for challenges like unpredictable workdays.',
-    reflection: 'Before this assignment, I studied whenever I had time, with only a rough idea of when I would sit the exam. Breaking the goal into Specific, Measurable, Achievable, Relevant and Time-bound parts turned an intention into a plan I can track. The most valuable part was the challenges section: it made me plan around my real life, including long workdays and a 2.5-hour commute, instead of an ideal schedule. This goal became the anchor for my later work, including my Mentorship Growth Plan. Since writing it, I have moved my target forward: the current CCNA v1.1 exam retires on 2 February 2027, so I now plan to sit it in January.',
+    reflection: 'Before this assignment, I studied whenever I had time, with only a rough idea of when I would sit the exam. Breaking the goal into Specific, Measurable, Achievable, Relevant and Time-bound parts turned an intention into a plan I can track. The most valuable part was the challenges section: it made me plan around my real life, including long workdays and a 2.5-hour commute, instead of an ideal schedule. This goal became the anchor for my later work, including my Mentorship Growth Plan.',
     links: [['files/Assignment 1 SMART Goal Plan.pdf', 'Open document (PDF)', true]],
   },
   {
@@ -202,7 +202,7 @@ export const artifacts: Artifact[] = [
 
 export const timeline: [string, string][] = [
   ['December 2026', 'Complete the programme and this ePortfolio'],
-  ['January 2027', 'Pass the Cisco CCNA 200-301 before v1.1 retires on 2 February'],
+  ['January 2027', 'Pass the Cisco CCNA 200-301, before February'],
   ['May 2027', 'Pass CCNP ENCOR by the 30 May deadline'],
   ['Next', 'CompTIA Security+ and a Red Hat Enterprise Linux certification'],
 ]
