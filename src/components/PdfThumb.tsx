@@ -4,7 +4,7 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 
 // PDF.js loads only when the first preview is needed, so the page opens fast
 let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | undefined
-const loadPdfjs = () => (pdfjsPromise ??= import('pdfjs-dist').then((pdfjs) => {
+export const loadPdfjs = () => (pdfjsPromise ??= import('pdfjs-dist').then((pdfjs) => {
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
   return pdfjs
 }))

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { LINKEDIN, artifacts, asset, letter, timeline } from '../data.tsx'
 import type { Artifact as ArtifactData } from '../data.tsx'
 import PdfThumb from './PdfThumb.tsx'
+import { openPdf } from './PdfViewer.tsx'
 import { BlurText, CountUp, Decode, Reveal, Scrub, SplitChars, tilt, untilt, useInView, useScroll } from './motion.tsx'
 
 const band = 'px-[max(5vw,16px)] py-[clamp(64px,9vw,140px)]'
@@ -103,10 +104,12 @@ export function Statement() {
   )
 }
 
-function Btn({ href, label, primary }: { href: string; label: string; primary?: boolean }) {
+function Btn({ href, label, primary, title }: { href: string; label: string; primary?: boolean; title?: string }) {
   const external = href.startsWith('http')
+  const pdf = href.endsWith('.pdf')
   return (
     <a href={external ? href : asset(href)} target="_blank" rel="noopener"
+      onClick={pdf ? (e) => { e.preventDefault(); openPdf(asset(href), title ?? label) } : undefined}
       className={`group inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2 text-[15px] font-semibold no-underline transition duration-300 hover:-translate-y-0.5 ${primary
         ? 'border-transparent bg-white text-bg hover:shadow-[0_10px_40px_-8px_#f0abfc]'
         : 'border-white/15 text-ink hover:border-pink/60 hover:text-pink'}`}>
@@ -127,10 +130,16 @@ function Artifact({ a, index }: { a: ArtifactData; index: number }) {
       <div className={`grid content-start gap-3 ${a.images.length > 1 ? 'max-md:grid-cols-2' : 'max-md:max-w-[260px]'}`}>
         {a.images.map(([src, alt, wide, page]) => (
           <div key={src} onMouseMove={(e) => tilt(e, 14)} onMouseLeave={untilt}
-            className={`thumb-box overflow-hidden rounded-xl bg-white ${wide ? 'aspect-[4/3]' : 'aspect-[8.5/11]'}`}>
+            role={src.endsWith('.pdf') ? 'button' : undefined} tabIndex={src.endsWith('.pdf') ? 0 : undefined}
+            onClick={src.endsWith('.pdf') ? () => openPdf(asset(src), a.title) : undefined}
+            onKeyDown={src.endsWith('.pdf') ? (e) => { if (e.key === 'Enter') openPdf(asset(src), a.title) } : undefined}
+            className={`thumb-box group/t relative overflow-hidden rounded-xl bg-white ${src.endsWith('.pdf') ? 'cursor-pointer' : ''} ${wide ? 'aspect-[4/3]' : 'aspect-[8.5/11]'}`}>
             {src.endsWith('.pdf')
               ? <PdfThumb src={asset(src)} page={page} alt={alt} />
               : <img src={asset(src)} alt={alt} loading="lazy" className="thumb h-full w-full object-cover object-top" />}
+            {src.endsWith('.pdf') && (
+              <span className="pointer-events-none absolute inset-x-3 bottom-3 rounded-full bg-bg/85 py-1.5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink opacity-0 backdrop-blur transition-opacity duration-300 group-hover/t:opacity-100 max-md:opacity-100">View ↗</span>
+            )}
           </div>
         ))}
       </div>
@@ -158,7 +167,7 @@ function Artifact({ a, index }: { a: ArtifactData; index: number }) {
         <BlurText className="text-ink/90" text={a.reflection} />
         {a.links && (
           <div className="mt-6 flex flex-wrap gap-2">
-            {a.links.map(([href, label, primary]) => <Btn key={href} href={href} label={label} primary={primary} />)}
+            {a.links.map(([href, label, primary]) => <Btn key={href} href={href} label={label} primary={primary} title={a.links!.length > 1 ? `${a.title}: ${label}` : a.title} />)}
           </div>
         )}
       </div>

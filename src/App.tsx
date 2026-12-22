@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import Boot from './components/Boot.tsx'
+import PdfViewer from './components/PdfViewer.tsx'
 import Nav from './components/Nav.tsx'
 import Hero from './components/Hero.tsx'
 import { Evidence, Footer, Future, Intro, Outro, Statement, Toc } from './components/Sections.tsx'
@@ -27,6 +28,7 @@ export default function App() {
         <Outro />
       </main>
       <Footer />
+      <PdfViewer />
     </>
   )
 }
