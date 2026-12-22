@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 const B = import.meta.env.BASE_URL
-export const asset = (p: string) => `${B}${p}`
+export const asset = (p: string) => encodeURI(`${B}${p}`)
 
 /** [path, alt text, wide (landscape)?, page to preview] */
 export type Preview = [src: string, alt: string, wide?: boolean, page?: number]
@@ -37,24 +37,24 @@ export const letter = [
 export const artifacts: Artifact[] = [
   {
     id: 'a1', tag: 'Module 1 · Assignment 1 (mandatory)', title: 'SMART Goal Plan: Earning my CCNA',
-    images: [['files/a1_smart_goal.pdf', 'First page of the SMART Goal Plan document']],
+    images: [['files/Assignment 1 SMART Goal Plan.pdf', 'First page of the SMART Goal Plan document']],
     description: 'A plan to pass the Cisco CCNA 200-301 exam by 28 February 2027. It sets out a SMART goal of at least 10 hours of study a week, labs for every exam domain and 85% on three practice exams, followed by a four-month action plan with monthly checkpoints and strategies for challenges like unpredictable workdays.',
     reflection: 'Before this assignment, I studied whenever I had time, with only a rough idea of when I would sit the exam. Breaking the goal into Specific, Measurable, Achievable, Relevant and Time-bound parts turned an intention into a plan I can track. The most valuable part was the challenges section: it made me plan around my real life, including long workdays and a 2.5-hour commute, instead of an ideal schedule. This goal became the anchor for my later work, including my Mentorship Growth Plan.',
-    links: [['files/a1_smart_goal.pdf', 'Open document (PDF)', true]],
+    links: [['files/Assignment 1 SMART Goal Plan.pdf', 'Open document (PDF)', true]],
   },
   {
     id: 'a2', tag: 'Module 1 · Learning Activity 1.2.1', title: 'Three-Day Time Log and Reflection',
-    images: [['files/timelog.pdf', 'First page of the three-day time log']],
+    images: [['files/Activity_1.2.1_Time_Log_Darmani_Benjamin.pdf', 'First page of the three-day time log']],
     description: 'A log of every activity across three workdays (28 to 30 October 2026), with the time, duration, category and a productivity rating for each, followed by a reflection report on my time management habits.',
     reflection: "The log showed me something I hadn't noticed: my workday has no fixed structure. Client calls can send me to a site early in the morning or late in the afternoon, my lunch time moved every day, and work and travel took up about 10.5 hours a day. I learned that the answer was not to control everything, but to protect the time I can control. That led directly to flexible evening study blocks and the Pomodoro Technique, which became part of my CCNA plan.",
-    links: [['files/timelog.pdf', 'Open time log (PDF)', true]],
+    links: [['files/Activity_1.2.1_Time_Log_Darmani_Benjamin.pdf', 'Open time log (PDF)', true]],
   },
   {
     id: 'a3', tag: 'Module 1 · Learning Activity 1.8.1', title: 'Budget Plan: Starter Salary and Family Support',
-    images: [['files/budget.pdf', 'Budget spreadsheet for Scenario 1']],
+    images: [['files/Activity 1.8.1 Budget Scenario 1.pdf', 'Budget spreadsheet for Scenario 1']],
     description: 'A monthly budget for an EC $2,200 starter salary using the 50/30/20 rule, built as a spreadsheet with formulas. It adjusts spending on wants, plans an emergency fund (EC $1,000 starter target, then three months of expenses), and uses the debt snowball method for repayments.',
     reflection: 'This activity changed how I think about money: an emergency fund comes before investing, because one unexpected cost can undo months of progress. Building the spreadsheet myself, with formulas that check the 50/30/20 split and calculate how long each savings target takes, also gave me practice turning a plan into numbers I can test. These are habits I can apply directly to my own finances as I plan my next career steps.',
-    links: [['files/budget.pdf', 'Open budget (PDF)', true]],
+    links: [['files/Activity 1.8.1 Budget Scenario 1.pdf', 'Open budget (PDF)', true]],
   },
   {
     id: 'a4', tag: 'Module 1 · Group activity (Group Six)', title: 'Inclusive Workplace Policy: Remote Work and Collaboration Tools',
@@ -82,10 +82,10 @@ export const artifacts: Artifact[] = [
   },
   {
     id: 'a6', tag: 'Module 2 · Assignment 2 (mandatory)', title: 'Mentorship Growth Plan',
-    images: [['files/a2.pdf', 'First page of the Mentorship Growth Plan']],
+    images: [['files/Assignment 2 Mentorship Growth Plan.pdf', 'First page of the Mentorship Growth Plan']],
     description: 'A three-page plan covering my background, SWOT summary and career strengths, two SMART goals (the CCNA by February 2027, then CompTIA Security+ by July 2027), three mentorship focus areas, my preferred mentorship style and how I will track progress.',
     reflection: 'This assignment taught me that a mentee is not a passive listener. I had to decide what I wanted from mentorship and how I would measure progress. Sequencing my goals, networking first and then security, gave me a realistic path into cybersecurity instead of trying to do everything at once. Choosing public speaking as a focus area meant turning my SWOT weakness into something I would actively work on with my mentor, Ms. Phillip.',
-    links: [['files/a2.pdf', 'Open plan (PDF)', true]],
+    links: [['files/Assignment 2 Mentorship Growth Plan.pdf', 'Open plan (PDF)', true]],
   },
   {
     id: 'a7', tag: 'Module 2 · Learning Activity 2.5.2', title: 'Introduction Email and Video Call Script for My Mentor',
@@ -95,14 +95,15 @@ export const artifacts: Artifact[] = [
       summary: 'Read the email and script',
       body: (
         <>
+          <p><b>Email #1: Introduction to My Mentor</b></p>
           <p><b>Subject:</b> Introduction and Request for Our First Mentorship Meeting</p>
           <p>Dear Ms. Phillip,</p>
           <p>My name is Darmani Benjamin, and I am a participant in the OECS1000 programme. I am pleased to have been assigned to you as my mentor, and I look forward to learning from your experience and guidance.</p>
           <p>I currently work as an IT Support Technician and Network Administrator. My main goals are to continue developing my networking skills, earn advanced certifications, and build my confidence in public speaking.</p>
           <p>I would like to arrange our first meeting at a time that is convenient for you. I am generally available on weekday evenings after 6:00 p.m. and on weekends. Please let me know what time works best for you. I am comfortable meeting via Zoom, Microsoft Teams, or another platform you prefer.</p>
           <p>Thank you for your time and support. I look forward to meeting you and beginning our mentorship.</p>
-          <p>Kind regards,<br />Darmani Benjamin</p>
-          <p><b>Video call opening</b></p>
+          <p>Kind regards,<br />D. Benjamin</p>
+          <p><b>Script #2: Opening Our First Video Call</b></p>
           <ul>
             <li><b>Me:</b> Good afternoon, Ms. Phillip. Thank you for taking the time to meet with me today.</li>
             <li><b>Ms. Phillip:</b> Good afternoon, Darmani. It's nice to finally meet you.</li>
@@ -112,6 +113,9 @@ export const artifacts: Artifact[] = [
             <li><b>Me:</b> For today, I thought we could get to know each other, discuss my goals in networking and public speaking, and talk about how often we would like to meet.</li>
             <li><b>Ms. Phillip:</b> That sounds like a great plan. Let's get started.</li>
           </ul>
+          <p><b>How the AI Tool Helped</b></p>
+          <p>For the email, I used Claude to review the tone, clarity, and professional structure. It suggested a clearer subject line and recommended sharing my general availability instead of proposing a specific time, making the email more respectful of my mentor's schedule.</p>
+          <p>For the script, I asked Claude to check that it included a proper greeting, small talk, and a clear purpose for the meeting. It suggested stating my goals for the meeting in one sentence, which gives the conversation a clear direction from the beginning.</p>
         </>
       ),
     },
@@ -133,34 +137,58 @@ export const artifacts: Artifact[] = [
           <p><b>[A: Agree on common ground]</b> I know we both want this mentorship to be useful, and I'm still committed to the goals we established at the start.</p>
           <p><b>[R: Respond with a plan and follow-up]</b> Would a short 20-minute call every two weeks work better for your schedule? If email is easier, I'm also happy to send brief progress updates that you can respond to when you have the time. I'll follow up next Friday unless I hear from you before then.</p>
           <p>Thank you for your time, and I look forward to reconnecting.</p>
-          <p>Kind regards,<br />Darmani Benjamin</p>
+          <p>Kind regards,<br />D. Benjamin</p>
         </>
       ),
     },
     reflection: 'My usual instinct with an awkward situation is to wait and hope it fixes itself. The CLEAR framework gave me a way to address it directly while staying respectful. The hardest step was Empathise: saying how the silence made me feel without sounding like I was blaming anyone. This applies well beyond mentorship. At work, I regularly follow up with clients who go quiet, and a clear, calm message with a concrete next step works far better than waiting.',
   },
   {
+    id: 'a10', tag: 'Module 3 · Learning Activity 3.2.1', title: 'Journal: Highlighting My Digital Skills and Projects',
+    images: [['assets/skills.svg', 'My four strongest digital skill areas', true]],
+    description: "A journal entry where I mapped my strongest digital skills (networking, security, systems, and virtualization and labs) to project-based achievements I can show employers, then reflected on a recruiter's video about how resumes are really read.",
+    details: {
+      summary: 'Read my journal',
+      body: (
+        <>
+          <p><b>My strongest digital skills</b></p>
+          <ul>
+            <li><b>Networking:</b> TCP/IP, DNS, DHCP, VLAN design and segmentation, inter-VLAN routing, wireless deployment with UniFi and TP-Link Omada</li>
+            <li><b>Security:</b> VLAN isolation, network segmentation, ACLs, firewall and VPN concepts</li>
+            <li><b>Systems:</b> Windows Server with Active Directory, Ubuntu Server, Linux command line, cloud VPS administration</li>
+            <li><b>Virtualization and labs:</b> Proxmox VE, EVE-NG, Docker</li>
+          </ul>
+          <p><b>Project-based achievements I can highlight</b></p>
+          <ul>
+            <li><b>Home lab:</b> built an EVE-NG lab to practice enterprise Cisco IOS configurations (OSPF, HSRP, ACLs and multi-site design), plus a Proxmox environment running Windows Server, Active Directory and Ubuntu Server.</li>
+            <li><b>Helpdesk platform:</b> built an in-house ticketing system with React, Express and PostgreSQL to replace Freshdesk.</li>
+            <li><b>Guest Wi-Fi portal:</b> developing a self-hosted captive portal to replace a paid service for client networks.</li>
+            <li><b>Work achievements:</b> restored a UniFi controller outage after hours, and fixed a network loop at a client site.</li>
+          </ul>
+          <p><b>What I learned from the video</b></p>
+          <p>The recruiter explained that resumes usually get about a five-second first glance, so every line has to earn its place. His main point was to profile, not summarize: instead of listing everything I've ever done, I should show exactly what the employer for a specific role is looking for, and customize my resume for each application, especially for competitive remote roles.</p>
+          <p>He also warned against company-only jargon. That made me realize I should describe my projects in plain terms, like "in-house ticketing system", not just by their internal names. He also said to cut fluffy phrases like "team player" and focus on concrete, job-related skills and results.</p>
+          <p>Some of his tips I'm already following: a simple one-column template, clean fonts and no graphics. One change I'll make is to put my contact details on separate lines instead of one horizontal line, since he said applicant tracking systems read that more reliably. Finally, I'll follow his "plan, do, check, adjust" approach: if my resume isn't getting responses, I'll revise it instead of sending the same version again.</p>
+        </>
+      ),
+    },
+    reflection: "Putting my skills next to real projects showed me I had more evidence than I realised: my EVE-NG and Proxmox home lab, an in-house ticketing system, a self-hosted guest Wi-Fi portal, and work wins like restoring a UniFi controller after hours. The recruiter's advice changed how I present that evidence. With only about five seconds to make an impression, I need to profile rather than summarise, describe projects in plain terms instead of internal names, and drop vague phrases. These ideas fed straight into my tailored resume for Assignment 3, including moving my contact details onto separate lines.",
+  },
+  {
     id: 'a9', tag: 'Module 3 · Assignment 3 (mandatory)', title: 'Tailored Resume and LinkedIn Profile',
-    images: [['files/resume_before.pdf', 'Resume before tailoring'], ['files/resume_after.pdf', 'Resume after AI tailoring']],
+    images: [['files/DarmaninBenjamin Resume (BEFORE).pdf', 'Resume before tailoring'], ['files/Darmani Benjamin Resume.pdf', 'Resume after AI tailoring']],
     description: 'My original resume and an AI-tailored version for a real Network Administrator posting with Goddard Enterprises Limited, plus a supporting document showing each piece of AI feedback, the edit it led to, and my reflections. I also rebuilt my LinkedIn headline, About section, experience and skills.',
     reflection: "My starting resume was already keyword-rich, so I expected little to change. Instead, I learned the difference between a strong general resume and one tailored to a specific job. Comparing it to the posting showed skills I had but hadn't listed, such as VoIP and database work. The biggest lesson was about proof: my old bullets described duties, while the new ones show results, like restoring a failed network controller after hours. On LinkedIn, I kept my headline broad so my profile works for employers in the Caribbean and internationally.",
     links: [
-      ['files/resume_before.pdf', 'Resume before'],
-      ['files/resume_after.pdf', 'Resume after', true],
-      ['files/a3_support.pdf', 'AI feedback and reflections'],
+      ['files/DarmaninBenjamin Resume (BEFORE).pdf', 'Resume before'],
+      ['files/Darmani Benjamin Resume.pdf', 'Resume after', true],
+      ['files/Assignment_3_Supporting_Document_Darmani_Benjamin.pdf', 'AI feedback and reflections'],
       [LINKEDIN, 'LinkedIn profile'],
     ],
   },
   {
-    id: 'a10', tag: 'Module 3 · Learning Activity 3.1.1', title: 'Now and Next Sector Insight Brief: Cybersecurity in Grenada',
-    images: [['files/brief.pdf', 'Now and Next Sector Insight Brief', true]],
-    description: "A one-page brief on Grenada's cybersecurity sector: jobs in demand today, roles likely to change or appear by 2030, the skills and certifications needed, and my own three-step action path, using data from the OECS Regional Labour Market Guide.",
-    reflection: 'Researching the sector confirmed my direction but also gave me a warning. Much of my current IT support work, like password resets and simple troubleshooting, is exactly what AI and automation are starting to handle. At the same time, Grenada is prioritising cybersecurity, and businesses moving online need people who can protect their systems, not just fix them. This brief turned a general interest in security into a concrete path: CCNA first, then Security+, then cloud skills.',
-    links: [['files/brief.pdf', 'Open brief (PDF)', true]],
-  },
-  {
     id: 'a11', tag: 'Module 3 · Learning Activity 3.6.1', title: 'Mock Interview: Interviews-IQ STAR Method Lab',
-    images: [['files/interview.pdf', 'Interviews-IQ STAR Method Lab report', false, 2]],
+    images: [['files/Interviews-iq.com Summary Report - Darmani_Benjamin_f369bf30.pdf', 'Interviews-IQ STAR Method Lab report', false, 2]],
     description: 'A full mock interview simulation for an administrator role, scored on clarity, STAR method usage, tone and response structure, with live coaching between attempts.',
     scores: [
       { value: 86.2, decimals: 1, label: 'overall, out of 100' },
@@ -168,7 +196,7 @@ export const artifacts: Artifact[] = [
       { value: 19, decimals: 0, suffix: '/20', label: 'final answer, on my own', hi: true },
     ],
     reflection: "This was the most important moment of the programme for me. On my data recovery story, the coach pointed out that I hadn't named the checks I ran or said clearly what was recovered. After adding those details, my Action and Result moved from partial to strong. By the final question, I gave a complete STAR answer on my own and scored 19 out of 20. The report also showed what to keep working on: retelling the full story after feedback, and separating my own work from the team's.",
-    links: [['files/interview.pdf', 'Open full report (PDF)', true]],
+    links: [['files/Interviews-iq.com Summary Report - Darmani_Benjamin_f369bf30.pdf', 'Open full report (PDF)', true]],
   },
 ]
 
