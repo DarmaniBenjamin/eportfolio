@@ -135,3 +135,5 @@ details[open] > summary::before { transform: rotate(45deg); }
 
 @keyframes drop { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
 .ch.holo { animation-delay: calc(var(--i) * -0.35s); }
+
+@keyframes float { 50% { transform: translateY(-10px); } }

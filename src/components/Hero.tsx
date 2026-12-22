@@ -1,4 +1,4 @@
-import { LINKEDIN, keywords } from '../data.tsx'
+import { LINKEDIN, asset, keywords } from '../data.tsx'
 import Particles from './Particles.tsx'
 import { BlurText, SplitChars, Typing } from './motion.tsx'
 
@@ -8,6 +8,14 @@ export default function Hero({ ready }: { ready: boolean }) {
       <header id="top" className={`relative flex min-h-[100svh] items-center overflow-hidden px-[max(5vw,16px)] pb-16 pt-28 ${ready ? 'on' : ''}`}>
         <Particles className="[mask-image:radial-gradient(ellipse_at_center,#000_40%,transparent_80%)]" />
         <div className="relative mx-auto w-full max-w-[1240px]">
+          <div className={`mb-6 w-fit transition-all delay-[600ms] duration-[1200ms] ease-[cubic-bezier(.2,.9,.2,1)] lg:absolute lg:right-0 lg:top-0 lg:mb-0 ${ready ? 'scale-100 opacity-100 blur-0' : 'scale-75 opacity-0 blur-md'}`}>
+            <div className="animate-[float_7s_ease-in-out_infinite]">
+              <div className="holo-bg rounded-full p-[3px] shadow-[0_0_60px_-10px_#f0abfc]">
+                <img src={asset('assets/me.png')} alt="Darmani Benjamin"
+                  className="block size-24 rounded-full border-4 border-bg object-cover sm:size-32 lg:size-[clamp(150px,15vw,230px)]" />
+              </div>
+            </div>
+          </div>
           <p className="min-h-[1.7em] font-mono text-[13px] text-soft sm:text-[15px]" aria-hidden="true">
             <Typing text="$ whoami → network admin, lifelong learner" start={ready} delay={500} /><span className="cur" />
           </p>
