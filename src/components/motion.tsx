@@ -30,10 +30,12 @@ export function useScroll(cb: () => void) {
     let raf = 0
     const run = () => { raf = 0; fn.current() }
     const on = () => { if (!raf) raf = requestAnimationFrame(run) }
+    const now = () => { cancelAnimationFrame(raf); run() }
     addEventListener('scroll', on, { passive: true })
+    addEventListener('lenisscroll', now)
     addEventListener('resize', on)
     run()
-    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf) }
+    return () => { removeEventListener('scroll', on); removeEventListener('lenisscroll', now); removeEventListener('resize', on); cancelAnimationFrame(raf) }
   }, [])
 }
 
@@ -90,19 +92,23 @@ export function BlurText({ text, className = '', delay = 0 }: { text: string; cl
 export function Scrub({ text, hot = [], className = '' }: { text: string; hot?: string[]; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
   const words = text.split(/\s+/)
-  const [lit, setLit] = useState(0)
+  const lit = useRef(-1)
   useScroll(() => {
     const el = ref.current
     if (!el) return
     const b = el.getBoundingClientRect()
     const q = Math.min(1, Math.max(0, (innerHeight * 0.85 - b.top) / (innerHeight * 0.45 + b.height * 0.5)))
-    setLit(Math.round(q * words.length))
+    const n = Math.round(q * words.length)
+    if (n === lit.current) return
+    lit.current = n
+    // light words directly, without re-rendering the paragraph
+    el.querySelectorAll('.w').forEach((w, i) => w.classList.toggle('lit', i < n))
   })
   return (
     <p ref={ref} className={`scrub ${className}`} aria-label={text}>
       {words.map((w, i) => (
         <span key={i} aria-hidden="true">
-          <span className={`w ${i < lit ? 'lit' : ''} ${hot.includes(w.replace(/[^\w']/g, '')) ? 'hot' : ''}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}
+          <span className={`w ${hot.includes(w.replace(/[^\w']/g, '')) ? 'hot' : ''}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}
         </span>
       ))}
     </p>

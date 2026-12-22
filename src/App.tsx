@@ -15,8 +15,19 @@ export default function App() {
   // smooth, gliding scroll for mouse wheels and trackpads (phones keep native touch scrolling)
   useEffect(() => {
     if (!ready) return
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.085, anchors: true, allowNestedScroll: true, respectReducedMotion: false })
-    return () => lenis.destroy()
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.075, anchors: true, allowNestedScroll: true, smoothKeyboard: true, respectReducedMotion: false })
+    // while the page glides fast, cards sliding under the mouse skip their hover effects
+    const root = document.documentElement
+    let t = 0
+    lenis.on('scroll', () => {
+      // update scroll effects in the same frame the page moves (no one-frame lag)
+      dispatchEvent(new Event('lenisscroll'))
+      const fast = Math.abs(lenis.velocity) > 1.5
+      root.classList.toggle('gliding', fast)
+      clearTimeout(t)
+      if (fast) t = window.setTimeout(() => root.classList.remove('gliding'), 120)
+    })
+    return () => { clearTimeout(t); root.classList.remove('gliding'); lenis.destroy() }
   }, [ready])
   return (
     <>

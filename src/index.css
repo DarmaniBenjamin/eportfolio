@@ -93,6 +93,7 @@
   background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), #a78bfa1f, transparent 55%);
 }
 .glow:hover::after { opacity: 1; }
+@media (pointer: fine) { html.gliding main { pointer-events: none; } }
 
 .thumb-box { transition: transform .5s cubic-bezier(.2,.9,.2,1), box-shadow .5s; }
 .art .thumb-box { clip-path: inset(0 0 100% 0 round 12px); transition: clip-path 1.2s cubic-bezier(.2,.9,.2,1) .15s, transform .5s cubic-bezier(.2,.9,.2,1), box-shadow .5s; }

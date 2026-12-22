@@ -9,7 +9,7 @@ export default function Particles({ className = '' }: { className?: string }) {
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
     let w = 0, h = 0, raf = 0, visible = true
     const mouse = { x: -9999, y: -9999 }
     type Node = { x: number; y: number; vx: number; vy: number; r: number }
